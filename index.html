@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SketchChat</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&family=Spline+Sans:wght@300;400;500;600&family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;600;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E0E0E0", 
+                        "background-light": "#F0F0F0", 
+                        "background-dark": "#0A0A0C",
+                        "card-dark": "#151518",
+                        "card-light": "#FFFFFF",
+                        "sketch-ink": "#1a1a1a",
+                        "bubble-sent": "#1A1A1A",
+                        "bubble-received": "#262626",
+                        "text-subtle": "#888899",
+                        "accent-dark": "#2A2A30",
+                    },
+                    fontFamily: {
+                        display: ["Cinzel", "serif"], // For Ethereal headers
+                        body: ["Inter", "sans-serif"], // For Ethereal body
+                        sketch: ["'Manrope'", "sans-serif"], // For Sketch headers
+                        hand: ["'Patrick Hand'", "cursive"], // For Sketch body/labels
+                        script: ["'Nanum Pen Script'", "cursive"], // For Sketch script
+                    },
+                    boxShadow: {
+                        sketch: "3px 3px 0px 0px rgba(0,0,0,1)",
+                        "sketch-white": "3px 3px 0px 0px rgba(255,255,255,1)",
+                        "sketch-dark": "3px 3px 0px 0px rgba(255, 255, 255, 0.2)",
+                    },
+                    backgroundImage: {
+                        'ethereal-dark': "linear-gradient(to bottom, rgba(10,10,12,0.8), rgba(10,10,12,1)), url('https://images.unsplash.com/photo-1536536982624-0b717a80b302?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')",
+                        'ethereal-light': "linear-gradient(to bottom, rgba(240,240,240,0.9), rgba(255,255,255,1))",
+                        'wings-pattern': "url('https://images.unsplash.com/photo-1549880860-25e24c2d3c94?q=80&w=2670&auto=format&fit=crop')",
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+        
+        /* Utility Classes */
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .glow-border {
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+        }
+        .bg-grain {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBKKag6rlten183Jnq4rGUeWcIoHckY2NRQJSpzZGATfcR-xa84dY8gjFU46PYsOO7SGlFybufyei6vgf2yWJKHsahY4h7UmGBkIotBb6sU62rPkmKUYOP57WzeOD51CsWRsyMjaFlsuETaN_ZUWvUvG76Zrb2ndnpZbQ_o204ePncx-pUKML7K1_BrSBhzzk0vrFDaYx-064KfxC4vcBydB6uWfPCxf0l2tuVRteBn_vOp0tbMc3NgU9WiAVdca2eHZWp__bzI5Bbl);
+        }
+        .texture-overlay {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAKO7B4OtEV95aOc9Aw2ZB7cYbQwT80BxilzEVmksn7cx7CJ-yfr0GpsPvimp8clsxYtIfIYRJ1hfALRqV4Md5qRLbXnYDldrEq9RzYE1jtE9LtWELWVSpyRMleV1oVH5wtJQPHymi_fSY27Zv-qyBY8VqEUiFG6LIFckoKLblvBdZIWfxFVFc3GDStUPa69Z9RPfLcckegTWyE7zEIKgWbMX7zqjBdOg3Mx1XQp0bqh93muXRziWx9kuLd6gKgGMXT_yTxB4S2xnqa);
+        }
+        .input-sketchy {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAeJ8jVnT23y77-iUzWFmGHbCGTncyvCWR2gy8uVhMAcuPFYWrU2E2_Oxp3im0bWKC1bYNW3_etMbVgOlaMNxxfEJ3geX1qIKq5v8yNbTc3r9bXRaBV4yb5pprJr_m7Usd-_V2tzNrZVfgSLNIx4n9VoNAeatNDfd_PMGzM7I4yDzWAsQW0IUmygSVVwEJyuglvp92GvFiWSdwzJGE342s93z9EV9IUF-_vDP1IxuyZZjEdGzr192DyfNTbbtHVcrxpBcp0PfbAtwky);
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: 100% 3px;
+        }
+        .dark .input-sketchy {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA4MQqBYhjdN3zKuSp4Jp2mlLPq8zOX349hWwyKmgGic-algh_5E6cVF4xsPTLQeg6xlru-H9Tu1GGvCXx5GVuiLtPDF_0dbN7gdB7VIn0gu8yv_8SCVcdtGYE6fTuzCZ_x2YhXLkdyCR6jzW-CzOsAkSJ-HHorSOTj873Jl6OIKzy6KaG96ZEblKASGAcT3oN3dkfmlAd5VKtIFky9xDcSl6XkqgQZQ4HZqgKovFVJsUiIc-X2oWgI-h7DxPLS9_33-Tbnnp8omSjB);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
