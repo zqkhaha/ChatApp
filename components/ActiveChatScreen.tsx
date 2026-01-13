@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import chatBg from '../assets/chat-bg.png';
 import { Screen, Message, User, Account } from '../types';
 
 interface ActiveChatScreenProps {
@@ -7,6 +8,7 @@ interface ActiveChatScreenProps {
     currentUser: Account | null;
     messages: Message[];
     onSendMessage: (text: string) => void;
+    onSendImage: (file: File) => void;
 }
 
 const ActiveChatScreen: React.FC<ActiveChatScreenProps> = ({ 
@@ -14,10 +16,12 @@ const ActiveChatScreen: React.FC<ActiveChatScreenProps> = ({
     chatUser, 
     currentUser, 
     messages, 
-    onSendMessage 
+    onSendMessage,
+    onSendImage
 }) => {
     const [inputText, setInputText] = useState('');
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -39,16 +43,27 @@ const ActiveChatScreen: React.FC<ActiveChatScreenProps> = ({
         }
     };
 
+    const handlePickImage = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        onSendImage(file);
+        event.target.value = '';
+    };
+
     if (!chatUser || !currentUser) return null;
 
     return (
         <div className="w-full max-w-md h-full relative bg-white dark:bg-background-dark overflow-hidden shadow-2xl flex flex-col font-body">
             {/* Background */}
-            <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
                 <img 
-                    alt="Abstract moody background with light beams" 
+                    alt="Chat background sketch" 
                     className="w-full h-full object-cover filter grayscale contrast-125 brightness-50" 
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8zh_TZux864vL9qs0rZVXD6CSZ-oYtr3cHwHbRC3PyxlqsGUdsdKItk9xMuVavULPwx_oazv9IVJK6iPoPb403blJ2ulHaZ-KfKRoPnva3ljMjNHMRtnDgKdYxe2hxzYWwPhtu2S9XgYcbKjIg4ZipoJzgi7vbtWQVlwEwgRWh60fbi8449pzlGjg2F9YXy9h-oc5IOT9DbYw2IWfpwQFFSVOJxHyHOyqIjgu_xdB6DY0NTxmq_gr9oOiWZ2MI9lXH2gXgOaW2V_0"
+                    src={chatBg}
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-background-dark/80 via-background-dark/50 to-background-dark"></div>
             </div>
@@ -133,9 +148,19 @@ const ActiveChatScreen: React.FC<ActiveChatScreenProps> = ({
             {/* Input Footer */}
             <footer className="absolute bottom-0 w-full z-30 bg-white/80 dark:bg-black/80 glass-effect border-t border-gray-200 dark:border-white/10 px-4 py-3 pb-8">
                 <div className="flex items-center space-x-3">
-                    <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors">
+                    <button
+                        onClick={handlePickImage}
+                        className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors"
+                    >
                         <span className="material-icons-round text-2xl">add_circle_outline</span>
                     </button>
+                    <input
+                        ref={fileInputRef}
+                        className="hidden"
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                    />
                     <div className="flex-1 relative">
                         <input 
                             className="w-full bg-gray-100 dark:bg-white/5 border-none rounded-full py-3 px-4 pl-4 text-sm focus:ring-1 focus:ring-primary/50 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 transition-all" 

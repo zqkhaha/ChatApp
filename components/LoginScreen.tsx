@@ -7,15 +7,15 @@ interface LoginScreenProps {
 }
 
 const LoginScreen: React.FC<LoginScreenProps> = ({ onNavigate, onLogin }) => {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
     const handleSubmit = () => {
-        if (!username || !password) {
-            alert("Please enter both username and password.");
+        if (!email || !password) {
+            alert("Please enter both email and password.");
             return;
         }
-        onLogin({ username, password });
+        onLogin({ username: '', email, password });
     };
 
     return (
@@ -64,14 +64,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onNavigate, onLogin }) => {
                         <div className="relative">
                             <input 
                                 className="block w-full px-0 py-2 bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-black dark:focus:border-white peer input-sketchy transition-colors duration-300 placeholder-transparent text-lg font-medium text-black dark:text-white" 
-                                id="username" 
+                                id="email" 
                                 placeholder=" " 
-                                type="text"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                             />
-                            <label className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 font-display uppercase tracking-wide" htmlFor="username">
-                                Username
+                            <label className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-black dark:peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 font-display uppercase tracking-wide" htmlFor="email">
+                                Email
                             </label>
                         </div>
                         <div className="relative">

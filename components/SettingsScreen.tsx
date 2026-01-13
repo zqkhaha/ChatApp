@@ -5,9 +5,10 @@ import BottomNav from './BottomNav';
 interface SettingsScreenProps {
     onNavigate: (screen: Screen) => void;
     friendRequests: FriendRequest[];
-    onAcceptRequest: (id: number) => void;
-    onDeclineRequest: (id: number) => void;
+    onAcceptRequest: (id: string) => void;
+    onDeclineRequest: (id: string) => void;
     onSendRequest: (username: string) => void;
+    onLogout: () => void;
     currentUser: Account | null;
 }
 
@@ -17,6 +18,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({
     onAcceptRequest, 
     onDeclineRequest,
     onSendRequest,
+    onLogout,
     currentUser
 }) => {
     const [addUserQuery, setAddUserQuery] = useState('');
@@ -112,7 +114,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
                     <div className="mt-8">
                         <button 
-                            onClick={() => onNavigate('login')}
+                            onClick={onLogout}
                             className="w-full py-4 bg-black dark:bg-white text-white dark:text-black font-display font-bold tracking-[0.2em] text-sm rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg hover:shadow-xl uppercase border border-transparent dark:border-gray-200"
                         >
                             Logout

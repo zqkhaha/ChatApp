@@ -21,7 +21,7 @@ export interface Message {
 }
 
 export interface FriendRequest {
-    id: number;
+    id: string;
     from: string; // Username of sender
     to: string;   // Username of receiver
     name: string; // Display name (usually sender)
@@ -30,6 +30,7 @@ export interface FriendRequest {
 }
 
 export interface Account {
+    id?: string;
     username: string;
     email?: string;
     password?: string;

@@ -12,8 +12,8 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ onNavigate, onRegister 
     const [password, setPassword] = useState('');
 
     const handleRegister = () => {
-        if (!username || !password) {
-            alert("Username and password are required.");
+        if (!username || !email || !password) {
+            alert("Username, email, and password are required.");
             return;
         }
         onRegister({ username, email, password });
