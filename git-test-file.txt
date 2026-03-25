@@ -3,3 +3,5 @@ Git 协作演示文件（ChatApp）
 说明：用于演示 add / commit / push / branch / merge / pull / fetch / conflict 处理。
 
 初始内容：main 分支上的第一版。
+
+my_branch 开发内容：新增聊天消息渲染逻辑的占位说明。
